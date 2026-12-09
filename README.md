@@ -27,7 +27,7 @@ Shared styles are in `assets/css/site.css`, shared script in `assets/js/site.js`
    The pages also contain these as fallback links (`pid=1`, `deptid=1`…). If your IDs differ, find and replace them too, so links still work for the rare visitor without JavaScript.
 2. **Domain prices** on `/domains/` come live from WHMCS data feeds (`/billing/feeds/domainprice.php`). Make sure each listed ending (.com, .ca, .net, .org, .co, .io) has pricing in WHMCS > System Settings > Domain Pricing, or remove its row.
 3. **Knowledge base search** on `/support/` sends visitors to `/billing/index.php?rp=/knowledgebase/search`. Test it once WHMCS is live with articles.
-4. **Founder photo** on `/about/`: save it as `assets/img/joseph.jpg` and swap in the commented `<img>` line in `about/index.html`.
+4. **Founder photo** on `/about/` (removed for now): save it as `assets/img/joseph.jpg` and add it where the comment `Founder photo goes here later` sits in `about/index.html`.
 5. **Old WordPress addresses:** add `Redirect 301` lines to `.htaccess` for each old page.
 
 ## Deploying with cPanel Git
