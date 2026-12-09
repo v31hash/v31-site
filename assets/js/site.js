@@ -1,10 +1,14 @@
-/* Venture31 site script: menu, choice buttons, billing toggle and WHMCS links. */
+/* --------------------------------------------------------------------
+  VENTURE31-SITE-SCRIPT
+-------------------------------------------------------------------- */
+// menu, choice buttons, billing toggle and WHMCS links
 
-/* ---- WHMCS settings: change these to match your WHMCS install ----------------
-   Product IDs: WHMCS > System Settings > Products/Services > edit a product;
-   the ID is in the address bar (id=...).
-   Department IDs: WHMCS > System Settings > Support Departments > edit one;
-   the ID is in the address bar (id=...). */
+/* --------------------------------------------------------------------
+  WHMCS-SETTINGS
+-------------------------------------------------------------------- */
+// change these to match your WHMCS install
+// product IDs: WHMCS > System Settings > Products/Services > edit a product (id= in the address bar)
+// department IDs: WHMCS > System Settings > Support Departments > edit one (id= in the address bar)
 var V31_WHMCS = {
   base: '/billing/',
   plans: { start: 12, grow: 13, scale: 14 },
@@ -14,12 +18,16 @@ var V31_WHMCS = {
 (function () {
   'use strict';
 
-  /* Year in the footer */
+  /* --------------------------------------------------------------------
+    FOOTER-YEAR
+  -------------------------------------------------------------------- */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
 
-  /* Mobile menu */
+  /* --------------------------------------------------------------------
+    MOBILE-MENU
+  -------------------------------------------------------------------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
@@ -29,7 +37,10 @@ var V31_WHMCS = {
     });
   }
 
-  /* WHMCS links: plan order buttons and ticket buttons */
+  /* --------------------------------------------------------------------
+    WHMCS-LINKS
+  -------------------------------------------------------------------- */
+  // plan order buttons and ticket buttons
   var cycle = 'monthly';
   function planLinks() {
     document.querySelectorAll('a[data-plan]').forEach(function (a) {
@@ -43,8 +54,11 @@ var V31_WHMCS = {
     a.href = V31_WHMCS.base + 'submitticket.php?step=2&deptid=' + id;
   });
 
-  /* Choice buttons: data-group + data-value set state;
-     panels with data-when="group=value;group=value" show when all match. */
+  /* --------------------------------------------------------------------
+    CHOICE-BUTTONS
+  -------------------------------------------------------------------- */
+  // data-group + data-value set state
+  // panels with data-when="group=value;group=value" show when all match
   var state = {};
   document.querySelectorAll('.choice[data-group][aria-pressed="true"]').forEach(function (b) {
     state[b.getAttribute('data-group')] = b.getAttribute('data-value');
@@ -80,7 +94,10 @@ var V31_WHMCS = {
 
   render();
 
-  /* Domain search: accept "yourbusiness" or "yourbusiness.com" */
+  /* --------------------------------------------------------------------
+    DOMAIN-SEARCH
+  -------------------------------------------------------------------- */
+  // accept "yourbusiness" or "yourbusiness.com"
   document.querySelectorAll('form[action$="cart.php"] input[name="query"]').forEach(function (input) {
     input.form.addEventListener('submit', function () {
       input.value = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
