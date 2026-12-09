@@ -38,9 +38,7 @@ Header always set X-Robots-Tag "noindex, nofollow" env=V31_STAGING
 RedirectMatch 301 ^/hosting/?$ /cloud-hosting/
 RedirectMatch 301 ^/shared-hosting/?$ /cloud-hosting/
 RedirectMatch 301 ^/about-us/?$ /about/
-# Old WordPress system addresses that bots still request
-Redirect 301 /wp-login.php /billing/clientarea.php
-Redirect 301 /wp-admin /billing/clientarea.php
+# Old WordPress feed
 Redirect 301 /feed /
 
 # ---- Caching -------------------------------------------------------------------

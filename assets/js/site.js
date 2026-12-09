@@ -7,7 +7,7 @@
    the ID is in the address bar (id=...). */
 var V31_WHMCS = {
   base: '/billing/',
-  plans: { start: 1, grow: 2, scale: 3 },
+  plans: { start: 12, grow: 13, scale: 14 },
   departments: { tech: 1, billing: 2, sales: 3 }
 };
 

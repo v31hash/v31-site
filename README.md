@@ -20,7 +20,7 @@ Shared styles are in `assets/css/site.css`, shared script in `assets/js/site.js`
 
 1. **WHMCS product and department IDs.** Open `assets/js/site.js` and set the numbers at the top:
    ```js
-   plans: { start: 1, grow: 2, scale: 3 },
+   plans: { start: 12, grow: 13, scale: 14 },
    departments: { tech: 1, billing: 2, sales: 3 }
    ```
    Find a product's ID in WHMCS > System Settings > Products/Services > edit the product (`id=` in the address bar). Same for Support Departments.
