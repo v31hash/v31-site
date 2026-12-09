@@ -1,14 +1,12 @@
 ---
 # cPanel Git deployment for venture31.com
-# Copies the site into public_html. It only ever copies files IN;
-# it never deletes, so /billing (WHMCS) and any other folders are left alone.
-#
-# Safety check: only the production clone at ~/repositories/v31-site may deploy.
-# The staging clone (the staging.venture31.com folder) stops here, so pressing
-# "Deploy HEAD Commit" there can never overwrite the live site.
+# The clone's folder name decides where it deploys:
+#   ~/repositories/v31-site-staging  ->  ~/staging.venture31.com/   (test copy)
+#   ~/repositories/v31-site          ->  ~/public_html/             (live site)
+# Any other clone stops without copying anything.
+# Files are only ever copied IN, never deleted, so /billing (WHMCS) is safe.
 deployment:
   tasks:
-    - if [ "$PWD" != "$HOME/repositories/v31-site" ]; then echo "Not the production clone. Nothing deployed."; exit 1; fi
-    - export DEPLOYPATH=$HOME/public_html/
+    - if [ "$PWD" = "$HOME/repositories/v31-site-staging" ]; then export DEPLOYPATH=$HOME/staging.venture31.com/; elif [ "$PWD" = "$HOME/repositories/v31-site" ]; then export DEPLOYPATH=$HOME/public_html/; else echo "Unknown clone folder $PWD. Nothing deployed."; exit 1; fi
     - /bin/cp -f index.html 404.html robots.txt sitemap.xml .htaccess $DEPLOYPATH
     - /bin/cp -Rf assets about cloud-hosting migration domains support $DEPLOYPATH
