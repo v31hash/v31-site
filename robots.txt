@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /billing/
 Allow: /billing/cart.php
 
-Sitemap: https://venture31.com/sitemap.xml
+Sitemap: https://www.venture31.com/sitemap.xml

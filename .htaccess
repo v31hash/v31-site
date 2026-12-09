@@ -12,9 +12,9 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Use venture31.com without www
-RewriteCond %{HTTP_HOST} ^www\.venture31\.com$ [NC]
-RewriteRule ^ https://venture31.com%{REQUEST_URI} [L,R=301]
+# Always use www.venture31.com (matches the WHMCS System URL, so carts and logins keep their session)
+RewriteCond %{HTTP_HOST} ^venture31\.com$ [NC]
+RewriteRule ^ https://www.venture31.com%{REQUEST_URI} [L,R=301]
 
 # Never serve git files
 RewriteRule (^|/)\.git(/|$) - [F,L]
@@ -22,7 +22,7 @@ RewriteRule (^|/)\.git(/|$) - [F,L]
 # STAGING ONLY (staging.venture31.com): send WHMCS links to the live /billing,
 # so plan buttons, domain search, prices, login and tickets can be tested.
 RewriteCond %{HTTP_HOST} ^staging\.venture31\.com$ [NC]
-RewriteRule ^billing/(.*)$ https://venture31.com/billing/$1 [R=302,L,QSA]
+RewriteRule ^billing/(.*)$ https://www.venture31.com/billing/$1 [R=302,L,QSA]
 RewriteCond %{HTTP_HOST} ^staging\.venture31\.com$ [NC]
 RewriteRule ^ - [E=V31_STAGING:1]
 </IfModule>
