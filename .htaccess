@@ -1,0 +1,64 @@
+# venture31.com — site rules
+# WHMCS lives in /billing and has its own .htaccess. Nothing here should block it.
+
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Always use https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Use venture31.com without www
+RewriteCond %{HTTP_HOST} ^www\.venture31\.com$ [NC]
+RewriteRule ^ https://venture31.com%{REQUEST_URI} [L,R=301]
+
+# Never serve git files
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
+# STAGING ONLY (staging.venture31.com): send WHMCS links to the live /billing,
+# so plan buttons, domain search, prices, login and tickets can be tested.
+RewriteCond %{HTTP_HOST} ^staging\.venture31\.com$ [NC]
+RewriteRule ^billing/(.*)$ https://venture31.com/billing/$1 [R=302,L,QSA]
+RewriteCond %{HTTP_HOST} ^staging\.venture31\.com$ [NC]
+RewriteRule ^ - [E=V31_STAGING:1]
+</IfModule>
+
+# STAGING ONLY: keep the test copy out of Google
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow" env=V31_STAGING
+</IfModule>
+
+# ---- Old WordPress addresses -> new pages ------------------------------------
+# From the old page-sitemap.xml. /domains/, /support/, /privacy/ and
+# /terms-and-conditions/ keep the same address, so they need no redirect.
+RedirectMatch 301 ^/hosting/?$ /cloud-hosting/
+RedirectMatch 301 ^/shared-hosting/?$ /cloud-hosting/
+RedirectMatch 301 ^/about-us/?$ /about/
+# Old WordPress system addresses that bots still request
+Redirect 301 /wp-login.php /billing/clientarea.php
+Redirect 301 /wp-admin /billing/clientarea.php
+Redirect 301 /feed /
+
+# ---- Caching -------------------------------------------------------------------
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+# ---- Keep repo files private ---------------------------------------------------
+<FilesMatch "^(README\.md|\.cpanel\.yml|\.gitignore)$">
+Require all denied
+</FilesMatch>
