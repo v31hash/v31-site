@@ -35,6 +35,8 @@ Header always set X-Robots-Tag "noindex, nofollow" env=V31_STAGING
 # ---- Old WordPress addresses -> new pages ------------------------------------
 # From the old page-sitemap.xml. /domains/, /support/, /privacy/ and
 # /terms-and-conditions/ keep the same address, so they need no redirect.
+RedirectMatch 301 ^/terms/?$ /terms-and-conditions/
+RedirectMatch 301 ^/privacy-policy/?$ /privacy/
 RedirectMatch 301 ^/hosting/?$ /cloud-hosting/
 RedirectMatch 301 ^/shared-hosting/?$ /cloud-hosting/
 RedirectMatch 301 ^/about-us/?$ /about/

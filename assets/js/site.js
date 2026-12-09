@@ -34,7 +34,7 @@ var V31_WHMCS = {
   function planLinks() {
     document.querySelectorAll('a[data-plan]').forEach(function (a) {
       var pid = V31_WHMCS.plans[a.getAttribute('data-plan')];
-      a.href = V31_WHMCS.base + 'cart.php?a=add&pid=' + pid + '&billingcycle=' + (cycle === 'yearly' ? 'annually' : 'monthly');
+      a.href = V31_WHMCS.base + 'cart.php?a=add&pid=' + pid + '&carttpl=standard_cart';
     });
   }
   planLinks();

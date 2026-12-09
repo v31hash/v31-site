@@ -12,4 +12,4 @@ deployment:
     - if [ -f "${DEPLOYPATH}.htaccess" ]; then sed -n '/# php -- BEGIN cPanel-generated handler/,/# php -- END cPanel-generated handler/p' "${DEPLOYPATH}.htaccess" > "$HOME/.v31-php-handler"; else rm -f "$HOME/.v31-php-handler"; fi
     - /bin/cp -f index.html 404.html robots.txt sitemap.xml .htaccess $DEPLOYPATH
     - if [ -s "$HOME/.v31-php-handler" ]; then printf '\n' >> "${DEPLOYPATH}.htaccess"; cat "$HOME/.v31-php-handler" >> "${DEPLOYPATH}.htaccess"; fi
-    - /bin/cp -Rf assets about cloud-hosting migration domains support $DEPLOYPATH
+    - /bin/cp -Rf assets about cloud-hosting migration domains support privacy terms-and-conditions $DEPLOYPATH
