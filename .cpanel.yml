@@ -5,8 +5,11 @@
 #   ~/repositories/v31-site          ->  ~/public_html/             (live site)
 # Any other clone stops without copying anything.
 # Files are only ever copied IN, never deleted, so /billing (WHMCS) is safe.
+# The PHP-version lines cPanel writes into .htaccess (MultiPHP) are kept on every deploy.
 deployment:
   tasks:
     - if [ "$PWD" = "$HOME/repositories/v31-site-staging" ]; then export DEPLOYPATH=$HOME/staging.venture31.com/; elif [ "$PWD" = "$HOME/repositories/v31-site" ]; then export DEPLOYPATH=$HOME/public_html/; else echo "Unknown clone folder $PWD. Nothing deployed."; exit 1; fi
+    - if [ -f "${DEPLOYPATH}.htaccess" ]; then sed -n '/# php -- BEGIN cPanel-generated handler/,/# php -- END cPanel-generated handler/p' "${DEPLOYPATH}.htaccess" > "$HOME/.v31-php-handler"; else rm -f "$HOME/.v31-php-handler"; fi
     - /bin/cp -f index.html 404.html robots.txt sitemap.xml .htaccess $DEPLOYPATH
+    - if [ -s "$HOME/.v31-php-handler" ]; then printf '\n' >> "${DEPLOYPATH}.htaccess"; cat "$HOME/.v31-php-handler" >> "${DEPLOYPATH}.htaccess"; fi
     - /bin/cp -Rf assets about cloud-hosting migration domains support $DEPLOYPATH
