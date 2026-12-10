@@ -43,6 +43,9 @@ RedirectMatch 301 ^/about-us/?$ /about/
 # Old WordPress feed
 Redirect 301 /feed /
 
+# Contact card file opens straight into Contacts
+AddType text/vcard .vcf
+
 # ---- Caching -------------------------------------------------------------------
 <IfModule mod_expires.c>
 ExpiresActive On

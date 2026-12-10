@@ -12,6 +12,7 @@ The Venture31 marketing site: plain HTML, CSS and a little JavaScript, built fro
 | `/domains/` | `domains/index.html` |
 | `/about/` | `about/index.html` |
 | `/support/` | `support/index.html` |
+| `/joseph/` | `joseph/index.html` (digital business card, not in the menu or sitemap) |
 | not found | `404.html` |
 
 Shared styles are in `assets/css/site.css`, shared script in `assets/js/site.js`. The header and footer are repeated in each page, so a menu change means editing all six pages (find and replace works).
