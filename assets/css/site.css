@@ -2359,3 +2359,31 @@ input::placeholder {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------
+  COMPARE-PLANS-LINK
+-------------------------------------------------------------------- */
+/* Cloud Hosting page: link under the plan cards down to the Compare plans table */
+.compare-link-wrap {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 2px solid #036191;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #036191;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.compare-link:hover {
+  background: #036191;
+  color: #FFFFFF;
+}
