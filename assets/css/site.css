@@ -2203,6 +2203,27 @@ input::placeholder {
   line-height: 28px;
 }
 
+.nth__video {
+  max-width: 960px;
+  margin: 48px auto 0;
+}
+
+.nth__video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: #1B3547;
+  box-shadow: 0 20px 50px rgba(32, 64, 86, 0.18);
+}
+
+.nth__video-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #595A5C;
+}
+
 .nth__cards {
   margin-top: 56px;
   display: grid;
