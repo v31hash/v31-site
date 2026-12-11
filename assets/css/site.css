@@ -2073,6 +2073,17 @@ input::placeholder {
   color: #036191;
 }
 
+/* WhatsApp row: official green glyph on a light green tint (brand rules: no recolouring) */
+.vcard__icon--whatsapp {
+  background: #E7F8EE;
+}
+
+.vcard__icon--whatsapp img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
 .vcard__tag {
   font-size: 12px;
   font-weight: 600;
