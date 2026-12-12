@@ -1,4 +1,4 @@
-# venture31.com
+# www.venture31.com
 
 The Venture31 marketing site: plain HTML, CSS and a little JavaScript, built from the approved mockups. No WordPress, no build step. WHMCS stays at `/billing` and handles buying, logins, tickets and the knowledge base.
 
